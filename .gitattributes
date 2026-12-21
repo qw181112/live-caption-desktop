@@ -1,0 +1,2 @@
+# Ensure Windows batch launchers always check out with CRLF on all platforms (including Linux CI)
+*.bat text eol=crlf
