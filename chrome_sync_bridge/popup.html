@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { width: 280px; margin: 0; padding: 14px; background: #0f172a; color: #f8fafc; font-family: 'Microsoft JhengHei UI', sans-serif; font-size: 13px; }
+    h3 { margin: 0 0 8px 0; font-size: 14px; color: #38bdf8; }
+    .box { background: #1e293b; border-radius: 8px; padding: 10px; margin-bottom: 10px; line-height: 1.55; }
+    button { width: 100%; padding: 8px; border: none; border-radius: 8px; background: #0d9488; color: #fff; font-weight: 700; cursor: pointer; font-size: 13px; }
+    button:hover { background: #14b8a6; }
+    button.secondary { background: #334155; color: #e2e8f0; font-weight: 600; }
+    button.secondary:hover { background: #475569; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .muted { color: #94a3b8; font-size: 11px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h3>🎬 Live Caption 0延遲同步</h3>
+  <div id="statusBox" class="box">正在檢查目前分頁影片狀態...</div>
+  <button id="goBtn" type="button">🚀 預翻目前這部影片</button>
+  <div class="muted">支援 YouTube / Bilibili・全螢幕與拉進度條自動毫秒同步</div>
+  <script src="popup.js"></script>
+</body>
+</html>

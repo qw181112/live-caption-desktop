@@ -1,0 +1,14 @@
+# Core Desktop UI & Real-Time Audio / Gemini Live API
+PySide6>=6.7.0
+PyAudioWPatch>=0.2.12.6
+websockets>=12.0
+numpy>=1.26.0
+Pillow>=10.0.0
+
+# VOD Pre-Translation Pipeline (YouTube / Bilibili + Local CUDA Whisper)
+yt-dlp>=2024.10.0
+faster-whisper>=1.0.3
+imageio-ffmpeg>=0.5.1
+
+# Dual-Track Local Japanese OCR (In-Game Dialogue -> Official TextMap)
+rapidocr-onnxruntime>=1.3.24

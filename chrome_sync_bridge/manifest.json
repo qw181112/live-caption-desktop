@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Live Caption 影片同步橋接（YT / B站 0延遲字幕）",
+  "version": "2.3.5",
+  "description": "搭配 Live Caption 電腦版使用：透過背景代轉自動同步 YouTube 與 B站 播放秒數，支援 0 延遲預翻字幕與遊戲劇情畫面雙軌翻譯。",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:18765/*",
+    "*://*.youtube.com/*",
+    "*://*.bilibili.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.bilibili.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Live Caption 0延遲字幕同步"
+  }
+}

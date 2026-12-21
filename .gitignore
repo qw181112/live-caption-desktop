@@ -1,0 +1,36 @@
+# Python / 虛擬環境
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+dist/
+*.egg-info/
+
+# 本機私密設定（含 API Key）
+config.json
+.env
+*.local.json
+
+# 執行期日誌與快取大檔
+logs/
+subtitle_cache/
+ocr_models/
+
+# 大型本機官方資料庫（由同步腳本重建）
+glossaries/*.db
+glossaries/*.db-shm
+glossaries/*.db-wal
+
+# 打包檔、重複舊備份與獨立子專案（各有獨立倉庫）
+*.zip
+Chrome擴充/
+live-translate-mobile/
+local_lab/
+.agents/
+
+# OS / IDE 雜檔
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
