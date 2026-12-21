@@ -10,6 +10,18 @@
 
 ---
 
+## 🎥 Demo
+
+<!-- 錄好 10–15 秒實機畫面並存成 assets/demo.gif 後，取消下方註解即可直接顯示：
+![Live Caption Desktop Dual-Track Demo](assets/demo.gif)
+-->
+
+> **上方金色軌道**：`RapidOCR` + 360K SQLite FTS5 官方台詞比對｜**下方白色軌道**：`faster-whisper` + 本機 Ollama（`gemma2:9b`）語音翻譯，支援 Chrome 進度條零延遲同步。
+>
+> *（實機錄製 Demo GIF 準備中，放置於 `assets/demo.gif` 後自動呈現）*
+
+---
+
 ## ✨ 為什麼做這個工具？（Problem & Solution）
 
 看日本 VTuber 玩《崩壞：星穹鐵道》等劇情向遊戲生肉直播／長片 VOD 時，傳統即時翻譯通常會同時踩到 3 個痛點：
