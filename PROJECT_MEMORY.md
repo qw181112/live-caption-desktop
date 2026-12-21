@@ -83,6 +83,7 @@
 ## 6. 後續待辦與長期規劃
 
 - **短期優化（視實測需求）**：
+  - 補齊 GitHub 門面視覺素材並取消兩處 `README.md` 註解：`live-caption-desktop` 錄製 10–15 秒雙軌字幕實機 GIF（`assets/demo.gif`），以及 `live-translate-mobile` 補上手機實機截圖（`assets/`，展示雙向語音、180° 面對面與打字回譯）。
   - 檢查偶發的說話者誤抓（例如 `app.log` 中曾見 `【還能是誰，你嗎？】` 取代 `【歸寂的殘渣】`），透過 `logs/chrome_bridge.log` 與 `hsr_textmap_sync.py` 進一步微調說話者過濾。
   - 若確認完全只用 `gemma2:9b`，可刪除備用 `qwen2.5:7b`（釋放 4.7 GB）並移除 UI 下拉選單中已刪除的 `gemma3:12b` 選項。
   - 視需求為核心模組（`sync_bridge_server.py`、`hsr_textmap_sync.py`、`vod_pipeline.py`）補齊純標準庫 `unittest` 自動化測試集。

@@ -10,17 +10,15 @@
 
 ---
 
+<!-- 待補上 assets/demo.gif（10–15 秒雙軌字幕實機畫面）後取消下方註解：
 ## 🎥 Demo
 
-<!-- 錄好 10–15 秒實機畫面並存成 assets/demo.gif 後，取消下方註解即可直接顯示：
 ![Live Caption Desktop Dual-Track Demo](assets/demo.gif)
--->
 
 > **上方金色軌道**：`RapidOCR` + 360K SQLite FTS5 官方台詞比對｜**下方白色軌道**：`faster-whisper` + 本機 Ollama（`gemma2:9b`）語音翻譯，支援 Chrome 進度條零延遲同步。
->
-> *（實機錄製 Demo GIF 準備中，放置於 `assets/demo.gif` 後自動呈現）*
 
 ---
+-->
 
 ## ✨ 為什麼做這個工具？（Problem & Solution）
 
