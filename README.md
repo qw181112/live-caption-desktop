@@ -38,14 +38,15 @@
 ## 🏗️ 系統架構（Architecture）
 
 ```mermaid
+%%{init: {'flowchart': {'htmlLabels': false, 'padding': 16}}}%%
 flowchart TB
     subgraph Browser["🌐 Chrome 瀏覽器（YouTube / B站）"]
         EXT["chrome_sync_bridge (MV3 v2.3.5)<br/>時間軸同步 + 對話框截圖 + 遠端日誌"]
-        BAR["雙軌字幕顯示層<br/>金色：遊戲官方原句 ／ 白色：主播語音"]
+        BAR["雙軌字幕顯示層<br/>金色：遊戲官方原句<br/>白色：主播語音翻譯"]
     end
 
     subgraph Bridge["🔌 本機橋接服務（127.0.0.1:18765）"]
-        SRV["sync_bridge_server.py<br/>/sync · /subtitles · /game_dialogue_frame · /client_log"]
+        SRV["sync_bridge_server.py<br/>/sync · /subtitles<br/>/game_dialogue_frame · /client_log"]
     end
 
     subgraph TrackA["🎮 金色軌道：遊戲官方劇情（~80–150ms）"]
@@ -54,14 +55,14 @@ flowchart TB
     end
 
     subgraph TrackB["💬 白色軌道：VOD 預翻管線（8GB VRAM 錯峰調度）"]
-        WHISPER["vod_pipeline.py<br/>yt-dlp + 去 BGM + faster-whisper large-v3"]
-        DEDUP["雙軌去重過濾<br/>剔除音軌中混入的官方遊戲台詞"]
-        LLM["本機 Ollama gemma2:9b (5.4GB)<br/>num_ctx=2048 · 0.35s 護卡喘氣 · 結束自動釋放 VRAM"]
+        WHISPER["vod_pipeline.py<br/>yt-dlp + 去 BGM<br/>faster-whisper large-v3"]
+        DEDUP["雙軌去重過濾<br/>剔除音軌混入的遊戲台詞"]
+        LLM["本機 Ollama gemma2:9b (5.4GB)<br/>num_ctx=2048 · 0.35s 護卡喘氣<br/>結束自動釋放 VRAM"]
     end
 
-    EXT <-->|"0ms 狀態與字幕同步"| SRV
+    EXT <-->|"0ms 同步"| SRV
     SRV --> OCR --> TM -->|"官方繁中原句"| BAR
-    WHISPER -->|"釋放 GPU 記憶體"| DEDUP --> LLM -->|"快取寫入與熱更新"| SRV
+    WHISPER -->|"釋放 GPU 記憶體"| DEDUP --> LLM -->|"快取熱更新"| SRV
     SRV -->|"主播繁中翻譯"| BAR
 ```
 
